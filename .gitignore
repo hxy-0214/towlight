@@ -1,0 +1,7 @@
+dist/
+.idea/
+__pycache__/
+*.py[cod]
+*.iml
+*.log
+.DS_Store

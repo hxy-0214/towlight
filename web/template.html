@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071d2c">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TOWLIGHT</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Relay;font-weight:800;src:url('data:font/ttf;base64,@@relay@@') format('truetype')}
+@font-face{font-family:East;font-weight:700;src:url('data:font/ttf;base64,@@east@@') format('truetype')}
+@font-face{font-family:Gauge;font-weight:700;src:url('data:font/ttf;base64,@@gauge@@') format('truetype')}
+*{box-sizing:border-box}
+html,body{background:#020f1b;color:#f7f3e6;overflow:hidden;height:100%;width:100%;margin:0;overscroll-behavior:none;}
+body{font:700 17px East,"Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent;display:grid;place-items:center}
+#stage{position:relative;display:grid;place-items:center;width:100%;height:100%;height:100dvh;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at center,#113a4b,#030e17 84%)}
+#board{position:relative;width:min(100vw,177.77777778vh);width:min(100vw,177.77777778dvh);aspect-ratio:16/9;box-shadow:0 0 15vmin #010c16}
+#game,#handles{position:absolute;inset:0;width:100%;height:100%;display:block}
+#handles button{appearance:none;border:none;background:transparent;outline:none;padding:0;margin:0;position:absolute;touch-action:none;cursor:pointer;-webkit-touch-callout:none}
+#handles button:focus-visible{outline:3px solid #fffbdd;outline-offset:2px;border-radius:.7em}
+#boot,#toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#071a28;color:#ffcb57;border:1px solid #30798a;border-radius:12px;padding:16px 24px;max-width:85%;text-align:center}
+#toast{top:24%;pointer-events:none}
+#callout{position:absolute;left:-9999px;height:1px;width:1px;overflow:hidden}
+#licenses{background:#0a2535;border:2px solid #45798a;border-radius:17px;color:#eef9f9;width:min(88vw,790px);height:min(84dvh,800px);padding:0;overscroll-behavior:contain}
+#licenses::backdrop{background:#02121adb}
+#licenses header{position:sticky;top:0;background:#082332;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 24px}
+#return{font:inherit;border:0;cursor:pointer;background:#ffb627;color:#081d26;border-radius:7px;padding:9px 15px}
+#legal{padding:10px 26px 26px;white-space:pre-wrap;user-select:text;font:14px/1.55 Consolas,monospace;overflow-wrap:anywhere}
+@media (orientation:portrait){#board{position:absolute;left:50%;top:50%;width:min(100vh,177.77777778vw);width:min(100dvh,177.77777778vw);transform:translate(-50%,-50%) rotate(90deg)}}
+</style></head>
+<body><main id="stage">
+<div id="board"><canvas id="game" width="1600" height="900" role="img" aria-label="TOWLIGHT"></canvas>
+<div id="handles" role="group" aria-label="TOWLIGHT"></div>
+<div id="boot" role="status">TOWLIGHT</div><div id="toast" hidden></div></div>
+<div role="status" id="callout" aria-live="polite" aria-atomic="true"></div>
+<dialog id="licenses" aria-label="Licenses"><header>TOWLIGHT · Licenses / 许可<button id="return" type="button">Back</button></header><pre id="legal"></pre></dialog>
+</main>
+<script>
+'use strict';
+@@engine@@
+@@ui@@
+</script>
+</body></html>
